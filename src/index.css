@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #0A0A0C;
+  --bg-surface: #131317;
+  --bg-elevated: #19191F;
+  --text-primary: #F8F8FA;
+  --text-muted: #A1A1AA;
+  --accent-orange: #FF6B00;
+  --accent-amber: #FF8C1A;
+  --accent-ember: #B82900;
+  --border-hairline: rgba(255, 255, 255, 0.1);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  letter-spacing: 0.005em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature metallic chrome-outline display style for INTRODUCTION */
+.text-metallic-outline {
+  font-family: var(--font-display);
+  background: linear-gradient(180deg, #FFFFFF 0%, #B4B6BE 52%, #6D707B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.55);
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65));
+}
+
+/* Warm orange-to-amber gradient text for highlight numerals & labels */
+.text-ember-gradient {
+  background: linear-gradient(180deg, #FFB057 0%, #FF6B00 55%, #C83700 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle halftone dot-matrix pattern from reference corners */
+.bg-halftone-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.25px, transparent 1.25px);
+  background-size: 9px 9px;
+}
+
+/* Chamfered top-left corner card used on the burnt-orange Experience panel */
+.chamfer-card {
+  clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%, 0 28px);
+}
+
+/* Brushed metallic stone tile used for Software / Tools & Methods grid */
+.tool-tile-surface {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(206, 198, 192, 0.92) 48%, rgba(164, 152, 144, 0.95) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.28),
+    0 6px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* Balanced headline wrapping */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272D;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
